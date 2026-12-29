@@ -1,36 +1,35 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { CheckCircle2, Copy, Mail, MapPin, Phone } from "lucide-react";
 import { BUSINESS, PROPERTY_TYPES, SERVICE_OPTIONS } from "@/lib/business";
 
 interface QuoteFormProps {
-  selectedService?: string;
+  selectedService: string;
+  onServiceChange: (service: string) => void;
 }
 
 interface FormValues {
   name: string;
   phone: string;
   email: string;
-  service: string;
   propertyType: string;
   preferredDate: string;
   message: string;
 }
 
-type FormErrors = Partial<Record<keyof FormValues, string>>;
+type FormErrors = Partial<Record<keyof FormValues | "service", string>>;
 
 const INITIAL_VALUES: FormValues = {
   name: "",
   phone: "",
   email: "",
-  service: SERVICE_OPTIONS[0],
   propertyType: PROPERTY_TYPES[0],
   preferredDate: "",
   message: "",
 };
 
-function validate(values: FormValues): FormErrors {
+function validate(values: FormValues, service: string): FormErrors {
   const errors: FormErrors = {};
   if (!values.name.trim() || values.name.trim().length < 2) {
     errors.name = "Please enter your name.";
@@ -45,7 +44,7 @@ function validate(values: FormValues): FormErrors {
   ) {
     errors.email = "Please enter a valid email address or leave it blank.";
   }
-  if (!values.service) {
+  if (!service) {
     errors.service = "Please select a service.";
   }
   if (!values.propertyType) {
@@ -54,13 +53,13 @@ function validate(values: FormValues): FormErrors {
   return errors;
 }
 
-function formatSummary(values: FormValues) {
+function formatSummary(values: FormValues, service: string) {
   return [
     `Quote Request — ${BUSINESS.name}`,
     `Name: ${values.name.trim()}`,
     `Phone: ${values.phone.trim()}`,
     values.email.trim() ? `Email: ${values.email.trim()}` : null,
-    `Service: ${values.service}`,
+    `Service: ${service}`,
     `Property Type: ${values.propertyType}`,
     values.preferredDate ? `Preferred Date: ${values.preferredDate}` : null,
     values.message.trim() ? `Details: ${values.message.trim()}` : null,
@@ -69,34 +68,20 @@ function formatSummary(values: FormValues) {
     .join("\n");
 }
 
-export function QuoteForm({ selectedService }: QuoteFormProps) {
+export function QuoteForm({ selectedService, onServiceChange }: QuoteFormProps) {
   const [values, setValues] = useState<FormValues>(INITIAL_VALUES);
   const [errors, setErrors] = useState<FormErrors>({});
   const [submittedSummary, setSubmittedSummary] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
-  useEffect(() => {
-    if (selectedService) {
-      setValues((prev) => ({
-        ...prev,
-        service: SERVICE_OPTIONS.includes(
-          selectedService as (typeof SERVICE_OPTIONS)[number]
-        )
-          ? selectedService
-          : SERVICE_OPTIONS[0],
-      }));
-      setSubmittedSummary(null);
-    }
-  }, [selectedService]);
-
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const nextErrors = validate(values);
+    const nextErrors = validate(values, selectedService);
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) {
       return;
     }
-    setSubmittedSummary(formatSummary(values));
+    setSubmittedSummary(formatSummary(values, selectedService));
     setCopied(false);
   };
 
@@ -386,10 +371,8 @@ export function QuoteForm({ selectedService }: QuoteFormProps) {
                       id="quote-service"
                       name="service"
                       required
-                      value={values.service}
-                      onChange={(e) =>
-                        setValues((v) => ({ ...v, service: e.target.value }))
-                      }
+                      value={selectedService}
+                      onChange={(e) => onServiceChange(e.target.value)}
                       className="mt-1.5 min-h-[46px] w-full rounded-sm border border-forest/20 bg-ivory/60 px-3.5 text-[0.95rem] text-forest-ink focus:border-forest focus:bg-white"
                     >
                       {SERVICE_OPTIONS.map((option) => (
