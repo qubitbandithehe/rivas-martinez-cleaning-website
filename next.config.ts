@@ -1,9 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  images: {
+    formats: ["image/avif", "image/webp"],
+    deviceSizes: [320, 420, 640, 768, 1024, 1280, 1440, 1920, 2560],
+    imageSizes: [64, 96, 128, 256, 384],
+  },
   turbopack: {
     rules: {
       "*.css": {

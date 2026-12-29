@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Rivas Martinez Cleaning Services — Website
 
-## Getting Started
+A modern, responsive, SEO-ready website for **Rivas Martinez Cleaning Services** in Houston, Texas.
 
-First, run the development server:
+## Tech Stack
+- **Framework:** Next.js (App Router)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS v4
+- **Animations:** Framer Motion (with `prefers-reduced-motion` support)
+- **Icons:** Lucide React
+- **Fonts:** Cormorant Garamond & Plus Jakarta Sans via `next/font/google`
+
+## Local Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment Variables (Optional)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Description |
+|---|---|
+| `NEXT_PUBLIC_SITE_URL` | Canonical production URL (used for Open Graph, `sitemap.xml`, `robots.txt`, and JSON-LD). |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Optional verified business email address to enable the `mailto:` button after form validation. |
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Important Notes Before Launch
+- See [`RESEARCH.md`](./RESEARCH.md) for verified business facts vs. items requiring confirmation from the business owner (hours, ZIP code, exact service list, email, social links, insurance/history claims).
+- The quote request form validates client-side and prepares a formatted quote summary to share/copy or call directly. To receive submissions automatically, connect a backend route or form service (e.g., Resend, Formspree, or Vercel Function).
+- Images in `public/images/` are editorial interior photographs generated specifically for this layout so no other cleaning company's branding or photos are used.
